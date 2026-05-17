@@ -1,0 +1,257 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0d0d0d;
+  --text:    #ffffff;
+  --sub:     #888888;
+  --dim:     #444444;
+  --accent:  #6366f1;
+  --strip:   #1e1e1e;
+  --correct: #10b981;
+  --error:   #ef4444;
+  --warn:    #c9a227;
+  --danger:  #e05c5c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Column constraint shared by header + main ───── */
+header,
+.stats-row,
+main {
+  width: 100%;
+  max-width: 780px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* ── Header ──────────────────────────────────────── */
+header {
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.logo span { color: var(--accent); }
+
+/* ── Difficulty nav ──────────────────────────────── */
+#diffBar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.diff-btn {
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: 0.3px;
+  transition: color 0.15s;
+}
+
+.diff-btn:hover  { color: var(--sub); }
+.diff-btn.active { color: var(--accent); }
+
+.diff-sep {
+  color: var(--dim);
+  font-size: 0.7rem;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* ── Stats strip (full viewport width) ───────────── */
+.stats-strip {
+  width: 100%;
+  background: var(--strip);
+  display: flex;
+  justify-content: center;
+}
+
+.stats-row {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  display: flex;
+  gap: 3.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stat-value {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--sub);
+}
+
+/* JS resets className to 'stat-value timer-value' then appends warn/danger */
+.timer-value        { transition: color 0.3s; }
+.timer-value.warn   { color: var(--warn);   }
+.timer-value.danger { color: var(--danger); }
+
+/* ── Main ────────────────────────────────────────── */
+main {
+  padding-top: 4.5rem;
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* ── Passage ─────────────────────────────────────── */
+.passage-wrap {
+  outline: none;
+  cursor: text;
+  position: relative;
+}
+
+.passage-text {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 1.4rem;
+  line-height: 2.1;
+  word-break: break-word;
+  user-select: none;
+}
+
+.char {
+  position: relative;
+  color: var(--sub);
+  transition: color 0.06s;
+}
+
+.char.correct { color: var(--correct); }
+.char.error   { color: var(--error);   }
+
+/* Indigo blinking cursor */
+.char.cursor::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 2px;
+  height: calc(100% - 6px);
+  background: var(--accent);
+  border-radius: 1px;
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.click-hint {
+  font-size: 0.72rem;
+  color: var(--dim);
+  margin-top: 1.75rem;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+/* ── Results ─────────────────────────────────────── */
+.results-screen {
+  display: none;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.results-screen.show { display: flex; }
+
+.results-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--sub);
+}
+
+.results-row {
+  display: flex;
+  gap: 3.5rem;
+}
+
+.result-value {
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-btns {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.btn-primary       { color: var(--text); }
+.btn-primary:hover { color: var(--sub);  }
+
+.btn-ghost         { color: var(--sub);  }
+.btn-ghost:hover   { color: var(--dim);  }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 600px) {
+  header { padding-top: 2rem; padding-bottom: 1.5rem; }
+  main   { padding-top: 3rem; padding-bottom: 3rem; gap: 2.5rem; }
+
+  .stats-row   { gap: 2rem; flex-wrap: wrap; }
+  .results-row { gap: 2rem; flex-wrap: wrap; }
+
+  .passage-text { font-size: 1.15rem; line-height: 1.85; }
+
+  .stat-value   { font-size: 2.2rem; }
+  .result-value { font-size: 2.4rem; }
+}

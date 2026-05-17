@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>typeswift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">type<span>swift</span></div>
+  <nav id="diffBar">
+    <button class="diff-btn active" data-diff="easy">easy</button>
+    <span class="diff-sep">·</span>
+    <button class="diff-btn" data-diff="medium">medium</button>
+    <span class="diff-sep">·</span>
+    <button class="diff-btn" data-diff="hard">hard</button>
+  </nav>
+</header>
+
+<!-- Full-width stats strip, sits outside the constrained column -->
+<div class="stats-strip">
+  <div class="stats-row" id="statsRow">
+    <div class="stat-item">
+      <div class="stat-value timer-value" id="timerDisplay">60</div>
+      <div class="stat-label">seconds</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="wpmDisplay">0</div>
+      <div class="stat-label">wpm</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="accDisplay">100</div>
+      <div class="stat-label">accuracy</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="errDisplay">0</div>
+      <div class="stat-label">errors</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- Passage -->
+  <div id="testArea">
+    <div class="passage-wrap" id="passageWrap" tabindex="0">
+      <div class="passage-text" id="passageText"></div>
+      <input class="hidden-input" id="hiddenInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+    </div>
+    <p class="click-hint" id="clickHint">Click passage or start typing to begin</p>
+  </div>
+
+  <!-- Results -->
+  <div class="results-screen" id="resultsScreen">
+    <p class="results-title">test complete</p>
+    <div class="results-row">
+      <div class="stat-item">
+        <div class="result-value" id="rWpm">0</div>
+        <div class="stat-label">wpm</div>
+      </div>
+      <div class="stat-item">
+        <div class="result-value" id="rAcc">0</div>
+        <div class="stat-label">accuracy</div>
+      </div>
+      <div class="stat-item">
+        <div class="result-value" id="rErr">0</div>
+        <div class="stat-label">errors</div>
+      </div>
+    </div>
+    <div class="results-btns">
+      <button class="btn btn-primary" id="retryBtn">retry same</button>
+      <button class="btn btn-ghost" id="newPassageBtn">new passage</button>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
